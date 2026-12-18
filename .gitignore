@@ -1,0 +1,14 @@
+# Allow only reviewed source, tests, and project metadata by default.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/pyproject.toml
+!/LICENSE
+!/medical_vlm_toolkit/
+!/medical_vlm_toolkit/*.py
+!/tests/
+!/tests/test_*.py
+!/examples/
+!/examples/synthetic_demo.py
+*_private.py

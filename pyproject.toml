@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medical-vlm-toolkit"
+version = "0.1.0.dev0"
+description = "Model-independent CT preparation and visual question answering utilities"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+nifti = ["nibabel>=5"]
+training = ["torch>=2.1"]
+
+[tool.setuptools]
+packages = ["medical_vlm_toolkit"]
