@@ -11,6 +11,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.23"]
 
 [project.optional-dependencies]
+visual = ["matplotlib>=3.7"]
 nifti = ["nibabel>=5"]
 training = ["torch>=2.1"]
 

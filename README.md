@@ -8,6 +8,37 @@ metrics, and a memory-conscious loss for causal language models.
 This is a research utility library, not a diagnostic system or a pretrained
 model. All examples and test fixtures are synthetic.
 
+## Visual examples
+
+### HU windowing
+
+![A synthetic disk in four HU windows with their input-to-output curves](docs/figures/hu-windows.png)
+
+Compare the five bars in the center with the bright disks on the left.
+The low window separates the bars, but clips both bright inserts to white.
+The high window reveals the brighter cores. The curves show why: values
+outside each window map to the same black or white endpoint.
+
+### Depth blending
+
+![Equal and center-weighted slab blends compared with a known synthetic signal](docs/figures/slab-blending.png)
+
+The dashed lines enclose slices 80 through 127. Two overlapping slabs share
+those 48 slices. We deliberately dim the internal edges of both slabs, then
+compare equal averaging with the toolkit's triangular weighting. The error
+plot compares each reconstruction with the original signal. This illustrates
+one simulated failure mode, not an accuracy result on scans or a trained model.
+
+To reproduce both figures from the checkout, without patient data or downloads
+of model weights:
+
+```bash
+python -m pip install ".[visual]"
+python -m examples.visual_demo --out build/figures
+```
+
+Omit `--out` to regenerate the checked-in images under `docs/figures/`.
+
 ## Quick start
 
 Python 3.10+ and NumPy are sufficient for the demo. In a local checkout:
@@ -89,6 +120,13 @@ The helper shifts once and averages over supervised tokens, not samples.
 It checkpoints projection chunks during training. Pass a deterministic head
 that includes any model-specific logit transformation you need.
 This helper does not apply LoRA, patch a model, or implement a training loop.
+
+## Automated checks
+
+[Toolkit tests](.github/workflows/tests.yml) runs on pushes, pull requests
+and manual dispatch. The Python 3.10 job checks the NumPy-only installation.
+Python 3.12 also exercises NIfTI headers, CPU PyTorch gradients and headless
+rendering. The workflow uses synthetic inputs only and does not publish packages.
 
 ## Data boundary
 

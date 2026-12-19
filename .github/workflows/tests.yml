@@ -1,0 +1,62 @@
+name: Toolkit tests
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolkit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} / ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.10"
+            profile: core
+          - python: "3.12"
+            profile: full
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install core package
+        if: matrix.profile == 'core'
+        run: python -m pip install .
+
+      - name: Install CPU PyTorch and optional dependencies
+        if: matrix.profile == 'full'
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.1"
+          python -m pip install ".[nifti,training,visual]"
+          python -I -c "import nibabel, matplotlib, torch; import medical_vlm_toolkit.training"
+
+      - name: Smoke test the installed package
+        run: |
+          python -m pip check
+          python -I -c "from medical_vlm_toolkit import SlabPlan; assert SlabPlan(205).starts == (0, 80)"
+          python -m examples.synthetic_demo
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Render both figures away from the checkout
+        if: matrix.profile == 'full'
+        run: |
+          python -m examples.visual_demo --out "$RUNNER_TEMP/figures"
+          test -s "$RUNNER_TEMP/figures/hu-windows.png"
+          test -s "$RUNNER_TEMP/figures/slab-blending.png"

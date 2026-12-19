@@ -11,4 +11,12 @@
 !/tests/test_*.py
 !/examples/
 !/examples/synthetic_demo.py
+!/examples/visual_demo.py
+!/docs/
+!/docs/figures/
+!/docs/figures/hu-windows.png
+!/docs/figures/slab-blending.png
+!/.github/
+!/.github/workflows/
+!/.github/workflows/tests.yml
 *_private.py
