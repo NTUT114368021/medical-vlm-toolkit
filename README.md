@@ -134,3 +134,7 @@ Use only synthetic, reproducible inputs for examples, tests and bug reports.
 Do not commit scans, masks, clinical reports, model weights, credentials,
 private paths, feature caches or patient-level results. Inspect every staged
 diff even when ignore rules are in place.
+
+## License
+
+Released under the [MIT License](LICENSE).
